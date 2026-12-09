@@ -38,9 +38,9 @@ public class MyHashing {
    * @return the seed value from before this call
    */
   public int hash(int value) {
-    int previous_seed = this.seed;
+    int previousSeed = this.seed;
     this.seed = value;
-    return previous_seed;
+    return previousSeed;
   }
 
   /**
@@ -52,9 +52,9 @@ public class MyHashing {
    * @return (previous seed + value) % MODULO
    */
   public int hash(char value) {
-    int previous_seed = this.seed;
+    int previousSeed = this.seed;
     this.seed = value;
-    return (previous_seed + this.seed) % MODULO;
+    return (previousSeed + this.seed) % MODULO;
   }
 
   /**
@@ -67,8 +67,8 @@ public class MyHashing {
    */
   public static int hash(String value) {
     int accumulator = 0;
-    char[] char_array = value.toCharArray();
-    for (int i : char_array) {
+    char[] charArray = value.toCharArray();
+    for (int i : charArray) {
       accumulator += i;
     }
     return accumulator;

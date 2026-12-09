@@ -21,14 +21,14 @@ public class DigitSum {
      * @return the sum of its decimal digits
      */
     public static int digitSum(int n) {
-        n = Math.abs(n);
-        int peeler = 10;
+        long num = Math.abs((long) n);
+        long peeler = 10;
         int accumulator = 0;
-        int remainder = 0;
-        while (n > 0) {
-            remainder = n % peeler;
+        long remainder = 0;
+        while (num > 0) {
+            remainder = num % peeler;
             accumulator += remainder / (peeler / 10);
-            n -= remainder;
+            num -= remainder;
             peeler *= 10;
         }
         return accumulator;
